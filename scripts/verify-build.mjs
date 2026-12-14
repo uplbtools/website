@@ -14,12 +14,23 @@ const html = fs.readFileSync(indexPath, 'utf8');
 const requiredLinks = [
 	'room-tba.uplb.tools',
 	'gradesim.uplb.tools',
-	'discord.gg/SrVDgfcrVt'
+	'discord.gg/SrVDgfcrVt',
+	'/wiki/',
 ];
 
 const forbiddenRefs = [
 	'uplbtools.me',
-	'stimmie.dev'
+	'stimmie.dev',
+];
+
+const expectedWikiPages = [
+	'wiki/index.html',
+	'wiki/gwa/index.html',
+	'wiki/latin-honors/index.html',
+	'wiki/scholars/index.html',
+	'wiki/scholastic-standing/index.html',
+	'wiki/retakes-and-removals/index.html',
+	'wiki/shifting/index.html',
 ];
 
 const errors = [];
@@ -30,9 +41,39 @@ for (const link of requiredLinks) {
 	}
 }
 
-for (const ref of forbiddenRefs) {
-	if (html.toLowerCase().includes(ref)) {
-		errors.push(`dist/index.html contains forbidden reference: ${ref}`);
+function walkHtmlFiles(dir) {
+	const files = [];
+	for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+		const full = path.join(dir, entry.name);
+		if (entry.isDirectory()) {
+			files.push(...walkHtmlFiles(full));
+		} else if (entry.name.endsWith('.html')) {
+			files.push(full);
+		}
+	}
+	return files;
+}
+
+const allHtmlFiles = walkHtmlFiles(distDir);
+for (const file of allHtmlFiles) {
+	const content = fs.readFileSync(file, 'utf8').toLowerCase();
+	const rel = path.relative(distDir, file);
+	for (const ref of forbiddenRefs) {
+		if (content.includes(ref)) {
+			errors.push(`dist/${rel} contains forbidden reference: ${ref}`);
+		}
+	}
+}
+
+for (const wikiRel of expectedWikiPages) {
+	const full = path.join(distDir, wikiRel);
+	if (!fs.existsSync(full)) {
+		errors.push(`Missing wiki page: dist/${wikiRel}`);
+		continue;
+	}
+	const content = fs.readFileSync(full, 'utf8').toLowerCase();
+	if (content.includes('adsbygoogle') || content.includes('googlesyndication')) {
+		errors.push(`dist/${wikiRel} must not include ad scripts`);
 	}
 }
 
@@ -41,4 +82,6 @@ if (errors.length > 0) {
 	process.exit(1);
 }
 
-console.log(`PASS: dist/index.html verified (${requiredLinks.length} required links present, 0 forbidden references).`);
+console.log(
+	`PASS: dist verified (${allHtmlFiles.length} HTML files, ${requiredLinks.length} required hub links, ${expectedWikiPages.length} ad-free wiki pages, 0 forbidden references).`,
+);

@@ -1,0 +1,577 @@
+---
+import { jumpIndex, QUICK_JUMP_CHIPS } from "../data/jump-index";
+---
+
+<section class="workbench" aria-labelledby="hub-title">
+  <div class="container">
+    <div class="workbench__inner">
+      <div class="workbench__head">
+        <h1 id="hub-title" class="workbench__title">UPLB student utilities</h1>
+        <p class="workbench__sub">
+          Jump straight to a campus room, course schedule, degree checklist, or UP academic rule.
+        </p>
+      </div>
+
+      <div class="jump-box" data-jump-root>
+        <label for="uplb-jump-input" class="visually-hidden">
+          Search courses, buildings, degree programs, or academic rules
+        </label>
+        <div class="jump-field">
+          <svg
+            class="jump-field__icon"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input
+            id="uplb-jump-input"
+            type="search"
+            class="jump-field__input"
+            placeholder="Try CMSC 21, PSLH, BSCS, or Latin honors…"
+            autocomplete="off"
+            spellcheck="false"
+            role="combobox"
+            aria-expanded="false"
+            aria-controls="uplb-jump-results"
+            aria-autocomplete="list"
+          />
+          <button
+            type="button"
+            class="jump-field__clear"
+            aria-label="Clear search"
+            hidden
+          >
+            Clear
+          </button>
+          <kbd class="jump-field__kbd" aria-hidden="true">/</kbd>
+        </div>
+
+        <div
+          id="uplb-jump-results"
+          class="jump-results"
+          role="listbox"
+          aria-label="Instant suggestions"
+          hidden
+        ></div>
+      </div>
+
+      <div class="jump-chips" aria-label="Quick searches">
+        <span class="jump-chips__label">Try:</span>
+        {
+          QUICK_JUMP_CHIPS.map((chip) => (
+            <button type="button" class="jump-chip" data-jump-chip={chip}>
+              {chip}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<script id="jump-index-data" type="application/json" set:html={JSON.stringify(jumpIndex)} />
+
+<script>
+  interface JumpItem {
+    id: string;
+    label: string;
+    sublabel: string;
+    category: "course" | "building" | "program" | "wiki";
+    destination: string;
+    href: string;
+    external: boolean;
+    keywords: string;
+  }
+
+  const dataEl = document.getElementById("jump-index-data");
+  const root = document.querySelector("[data-jump-root]");
+  const input = document.getElementById("uplb-jump-input") as HTMLInputElement | null;
+  const resultsEl = document.getElementById("uplb-jump-results");
+  const clearBtn = document.querySelector(".jump-field__clear") as HTMLButtonElement | null;
+  const chips = document.querySelectorAll<HTMLButtonElement>("[data-jump-chip]");
+
+  if (dataEl && root && input && resultsEl) {
+    const items: JumpItem[] = JSON.parse(dataEl.textContent || "[]");
+    const CATEGORY_LABEL: Record<JumpItem["category"], string> = {
+      course: "Course",
+      building: "Building",
+      program: "Program",
+      wiki: "Wiki",
+    };
+
+    let activeIndex = -1;
+    let currentLinks: HTMLAnchorElement[] = [];
+
+    function scoreItem(item: JumpItem, q: string): number {
+      const label = item.label.toLowerCase();
+      if (label === q) return 100;
+      if (label.startsWith(q)) return 80;
+      if (label.includes(q)) return 60;
+      if (item.sublabel.toLowerCase().includes(q)) return 40;
+      if (item.keywords.includes(q)) return 25;
+      const tokens = q.split(/\s+/).filter(Boolean);
+      if (tokens.length > 1 && tokens.every((t) => item.keywords.includes(t))) {
+        return 20;
+      }
+      return 0;
+    }
+
+    function buildRow(
+      label: string,
+      sublabel: string,
+      catText: string,
+      destText: string,
+      href: string,
+      external: boolean,
+      idx: number,
+    ): HTMLAnchorElement {
+      const a = document.createElement("a");
+      a.className = "jump-row";
+      a.href = href;
+      a.setAttribute("role", "option");
+      a.id = `jump-opt-${idx}`;
+      if (external) {
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+      }
+
+      const main = document.createElement("span");
+      main.className = "jump-row__main";
+
+      const title = document.createElement("span");
+      title.className = "jump-row__label";
+      title.textContent = label;
+
+      const sub = document.createElement("span");
+      sub.className = "jump-row__sub";
+      sub.textContent = sublabel;
+
+      main.append(title, sub);
+
+      const meta = document.createElement("span");
+      meta.className = "jump-row__meta";
+
+      const cat = document.createElement("span");
+      cat.className = "jump-row__cat";
+      cat.textContent = catText;
+
+      const dest = document.createElement("span");
+      dest.className = "jump-row__dest";
+      dest.textContent = destText;
+
+      meta.append(cat, dest);
+      a.append(main, meta);
+      return a;
+    }
+
+    function setActive(index: number) {
+      activeIndex = index;
+      currentLinks.forEach((el, i) => {
+        const isCurrent = i === activeIndex;
+        el.classList.toggle("is-active", isCurrent);
+        el.setAttribute("aria-selected", isCurrent ? "true" : "false");
+      });
+      if (activeIndex >= 0 && currentLinks[activeIndex]) {
+        input!.setAttribute("aria-activedescendant", currentLinks[activeIndex].id);
+      } else {
+        input!.removeAttribute("aria-activedescendant");
+      }
+    }
+
+    function closeResults() {
+      resultsEl!.hidden = true;
+      input!.setAttribute("aria-expanded", "false");
+      activeIndex = -1;
+      currentLinks = [];
+    }
+
+    function renderResults(rawQuery: string) {
+      const q = rawQuery.trim().toLowerCase();
+      if (clearBtn) {
+        clearBtn.hidden = q.length === 0;
+      }
+
+      if (!q) {
+        closeResults();
+        return;
+      }
+
+      const ranked = items
+        .map((item) => ({ item, score: scoreItem(item, q) }))
+        .filter((entry) => entry.score > 0)
+        .sort((a, b) => b.score - a.score || a.item.label.localeCompare(b.item.label))
+        .slice(0, 7);
+
+      resultsEl!.replaceChildren();
+      currentLinks = [];
+
+      ranked.forEach(({ item }, idx) => {
+        const row = buildRow(
+          item.label,
+          item.sublabel,
+          CATEGORY_LABEL[item.category],
+          item.destination,
+          item.href,
+          item.external,
+          idx,
+        );
+        resultsEl!.appendChild(row);
+        currentLinks.push(row);
+      });
+
+      // Always offer direct fallbacks so arbitrary rooms/courses/queries stay useful.
+      const fallbackIdx = currentLinks.length;
+      const roomFallback = buildRow(
+        `Search "${rawQuery.trim()}" on campus map`,
+        "Find buildings, rooms, and schedules",
+        "Search",
+        "Room TBA",
+        `https://room-tba.uplb.tools/?q=${encodeURIComponent(rawQuery.trim())}`,
+        true,
+        fallbackIdx,
+      );
+      resultsEl!.appendChild(roomFallback);
+      currentLinks.push(roomFallback);
+
+      const gradeFallback = buildRow(
+        `Open GWA & degree checklists`,
+        "Calculate semestral GWA or browse UPLB curricula",
+        "Tool",
+        "Elbi GradeSim",
+        "https://gradesim.uplb.tools/curricula",
+        true,
+        fallbackIdx + 1,
+      );
+      resultsEl!.appendChild(gradeFallback);
+      currentLinks.push(gradeFallback);
+
+      resultsEl!.hidden = false;
+      input!.setAttribute("aria-expanded", "true");
+      setActive(-1);
+    }
+
+    input.addEventListener("input", () => renderResults(input.value));
+    input.addEventListener("focus", () => {
+      if (input.value.trim()) renderResults(input.value);
+    });
+
+    input.addEventListener("keydown", (e) => {
+      if (resultsEl.hidden || currentLinks.length === 0) return;
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        setActive((activeIndex + 1) % currentLinks.length);
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        setActive((activeIndex - 1 + currentLinks.length) % currentLinks.length);
+      } else if (e.key === "Enter" && activeIndex >= 0) {
+        e.preventDefault();
+        currentLinks[activeIndex].click();
+      } else if (e.key === "Escape") {
+        closeResults();
+      }
+    });
+
+    clearBtn?.addEventListener("click", () => {
+      input.value = "";
+      renderResults("");
+      input.focus();
+    });
+
+    chips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const value = chip.getAttribute("data-jump-chip") || "";
+        input.value = value;
+        input.focus();
+        renderResults(value);
+      });
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!root.contains(e.target as Node)) {
+        closeResults();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (
+        e.key === "/" &&
+        document.activeElement !== input &&
+        !(document.activeElement instanceof HTMLInputElement) &&
+        !(document.activeElement instanceof HTMLTextAreaElement)
+      ) {
+        e.preventDefault();
+        input.focus();
+      }
+    });
+  }
+</script>
+
+<style>
+  .workbench {
+    padding: 2rem 0 2.25rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-card);
+  }
+
+  .workbench__inner {
+    max-width: 48rem;
+  }
+
+  .workbench__head {
+    margin-bottom: 1.15rem;
+  }
+
+  .workbench__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.625rem, 3.8vw, 2.25rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    margin-bottom: 0.4rem;
+    text-wrap: balance;
+  }
+
+  .workbench__sub {
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--muted);
+    max-width: 40rem;
+    text-wrap: pretty;
+  }
+
+  .jump-box {
+    position: relative;
+  }
+
+  .jump-field {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 3.125rem;
+    padding: 0 0.75rem 0 0.9rem;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-input);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    transition:
+      border-color var(--transition-fast),
+      box-shadow var(--transition-fast);
+  }
+
+  .jump-field:focus-within {
+    border-color: var(--brand);
+    box-shadow: 0 0 0 3px var(--brand-tint-strong);
+  }
+
+  .jump-field__icon {
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+
+  .jump-field__input {
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 0.96875rem;
+    font-weight: 500;
+    line-height: 1.4;
+    padding: 0.5rem 0;
+    outline: none;
+  }
+
+  .jump-field__input:focus-visible {
+    outline: none;
+  }
+
+  .jump-field__input::placeholder {
+    color: var(--muted);
+    font-weight: 400;
+  }
+
+  .jump-field__input::-webkit-search-cancel-button {
+    display: none;
+  }
+
+  .jump-field__clear {
+    border: 0;
+    background: var(--bg-subtle);
+    color: var(--body);
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.25rem 0.55rem;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .jump-field__clear:hover {
+    color: var(--brand);
+    background: var(--brand-tint);
+  }
+
+  .jump-field__kbd {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.5rem;
+    height: 1.5rem;
+    padding: 0 0.35rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--muted);
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: 0.35rem;
+    flex-shrink: 0;
+  }
+
+  .jump-results {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 0.4rem);
+    z-index: 120;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+    max-height: 22rem;
+    overflow-y: auto;
+  }
+
+  .jump-results :global(.jump-row) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.65rem 0.9rem;
+    border-bottom: 1px solid var(--border-subtle);
+    text-decoration: none;
+    color: var(--ink);
+  }
+
+  .jump-results :global(.jump-row:last-child) {
+    border-bottom: 0;
+  }
+
+  .jump-results :global(.jump-row:hover),
+  .jump-results :global(.jump-row.is-active) {
+    background: var(--brand-tint);
+  }
+
+  .jump-results :global(.jump-row__main) {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .jump-results :global(.jump-row__label) {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--ink);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .jump-results :global(.jump-row__sub) {
+    font-size: 0.8125rem;
+    color: var(--muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .jump-results :global(.jump-row__meta) {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-shrink: 0;
+  }
+
+  .jump-results :global(.jump-row__cat) {
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.12rem 0.45rem;
+    border-radius: var(--radius-pill);
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .jump-results :global(.jump-row__dest) {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--brand);
+    white-space: nowrap;
+  }
+
+  .jump-chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.8rem;
+  }
+
+  .jump-chips__label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--muted);
+    margin-right: 0.15rem;
+  }
+
+  .jump-chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.875rem;
+    padding: 0 0.65rem;
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--body);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    white-space: nowrap;
+    transition:
+      border-color var(--transition-fast),
+      color var(--transition-fast),
+      background-color var(--transition-fast);
+  }
+
+  .jump-chip:hover {
+    color: var(--brand);
+    border-color: var(--brand-line);
+    background: var(--brand-tint);
+  }
+
+  @media (min-width: 768px) {
+    .workbench {
+      padding: 2.5rem 0 2.75rem;
+    }
+
+    .jump-field__kbd {
+      display: inline-flex;
+    }
+  }
+</style>

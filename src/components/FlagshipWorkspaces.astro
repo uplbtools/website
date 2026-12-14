@@ -1,0 +1,361 @@
+---
+import { tools } from "../data/tools";
+import OpensInNewTab from "./OpensInNewTab.astro";
+
+const workspaces = [
+  {
+    id: "room-tba",
+    name: "Room TBA",
+    domain: "room-tba.uplb.tools",
+    summary:
+      "Interactive UPLB campus map with room search, building nicknames, class schedules, jeepney routes, and final exams. Works offline when campus signal drops.",
+    primaryHref: "https://room-tba.uplb.tools",
+    primaryLabel: "Open Campus Map",
+    githubHref: "https://github.com/uplbtools/room-tba",
+    screenshot: "/room-tba-screenshot.png",
+    screenshotAlt: "Room TBA campus map showing UPLB buildings and room search",
+    actions: [
+      { label: "Class Timetable", href: "https://room-tba.uplb.tools/planner" },
+      { label: "Find a Room", href: "https://room-tba.uplb.tools/room" },
+      { label: "Final Exams", href: "https://room-tba.uplb.tools/final-exams" },
+      { label: "Jeepney Routes", href: "https://room-tba.uplb.tools/route" },
+    ],
+  },
+  {
+    id: "gradesim",
+    name: "Elbi GradeSim",
+    domain: "gradesim.uplb.tools",
+    summary:
+      "UP-system semestral and cumulative GWA calculator, Latin honors target checker, and UPLB degree checklist planner. Optional browser extension imports AMIS grades locally.",
+    primaryHref: "https://gradesim.uplb.tools",
+    primaryLabel: "Calculate Semestral GWA",
+    githubHref: "https://github.com/uplbtools/gradesim",
+    screenshot: "/gradesim-screenshot.png",
+    screenshotAlt: "Elbi GradeSim GWA calculator and course planner",
+    actions: [
+      { label: "Plan Courses", href: "https://gradesim.uplb.tools/amis-planner" },
+      { label: "Degree Checklists", href: "https://gradesim.uplb.tools/curricula" },
+      { label: "AMIS Extension", href: "https://gradesim.uplb.tools/install" },
+    ],
+  },
+];
+
+const otherTools = tools.filter(
+  (t) => t.id !== "room-tba" && t.id !== "gradesim",
+);
+---
+
+<section id="tools" class="section workspaces-section" aria-labelledby="workspaces-heading">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="workspaces-heading" class="section-title">Core workspaces</h2>
+      <p class="section-subtitle">
+        Two student-built web apps covering campus navigation, timetables, GWA math, and degree planning.
+      </p>
+    </div>
+
+    <div class="workspaces-grid">
+      {
+        workspaces.map((ws) => (
+          <article class="workspace-panel">
+            <div class="workspace-panel__body">
+              <div class="workspace-panel__top">
+                <h3 class="workspace-panel__title">{ws.name}</h3>
+                <span class="workspace-panel__domain">{ws.domain}</span>
+              </div>
+
+              <p class="workspace-panel__desc">{ws.summary}</p>
+
+              <div class="workspace-panel__primary">
+                <a
+                  href={ws.primaryHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-primary btn-sm"
+                >
+                  {ws.primaryLabel}
+                  <OpensInNewTab />
+                </a>
+                <a
+                  href={ws.githubHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-ghost btn-sm"
+                  aria-label={`${ws.name} source on GitHub`}
+                >
+                  GitHub
+                  <OpensInNewTab />
+                </a>
+              </div>
+
+              <div class="workspace-panel__pills" aria-label={`${ws.name} shortcuts`}>
+                {ws.actions.map((action) => (
+                  <a
+                    href={action.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="shortcut-pill"
+                  >
+                    <span>{action.label}</span>
+                    <svg
+                      width="12"
+                      height="12"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 12h14" />
+                      <path d="m12 5 7 7-7 7" />
+                    </svg>
+                    <OpensInNewTab />
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            <figure class="workspace-panel__media">
+              <img
+                src={ws.screenshot}
+                alt={ws.screenshotAlt}
+                width="960"
+                height="540"
+                loading="eager"
+                decoding="async"
+              />
+            </figure>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="ecosystem-block">
+      <h3 class="ecosystem-block__heading">More UPLB student &amp; community tools</h3>
+      <ul class="ecosystem-list">
+        {
+          otherTools.map((tool) => (
+            <li class="ecosystem-item">
+              <div class="ecosystem-item__copy">
+                <div class="ecosystem-item__head">
+                  <span class="ecosystem-item__name">{tool.name}</span>
+                  <span class="badge">{tool.tags[0]}</span>
+                </div>
+                <p class="ecosystem-item__desc">{tool.description}</p>
+              </div>
+              <div class="ecosystem-item__actions">
+                <a
+                  href={tool.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-secondary btn-sm"
+                >
+                  {tool.actionLabel}
+                  <OpensInNewTab />
+                </a>
+                {tool.facebookHref && (
+                  <a
+                    href={tool.facebookHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-ghost btn-sm"
+                    aria-label={`${tool.name} on Facebook`}
+                  >
+                    Facebook
+                    <OpensInNewTab />
+                  </a>
+                )}
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .section-head {
+    margin-bottom: 1.5rem;
+  }
+
+  .workspaces-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  .workspace-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    min-width: 0;
+  }
+
+  .workspace-panel__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    padding: 1.25rem 1.25rem 1rem;
+  }
+
+  .workspace-panel__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.4rem 0.75rem;
+  }
+
+  .workspace-panel__title {
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    font-weight: 800;
+    line-height: 1.15;
+    color: var(--ink);
+  }
+
+  .workspace-panel__domain {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  .workspace-panel__desc {
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--body);
+  }
+
+  .workspace-panel__primary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .workspace-panel__pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    padding-top: 0.55rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .shortcut-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    min-height: 2rem;
+    padding: 0 0.65rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--body);
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    white-space: nowrap;
+  }
+
+  .shortcut-pill:hover {
+    color: var(--brand);
+    border-color: var(--brand-line);
+    background: var(--brand-tint);
+  }
+
+  .workspace-panel__media {
+    margin: 0;
+    border-top: 1px solid var(--border);
+    background: var(--bg-subtle);
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+  }
+
+  .workspace-panel__media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  .ecosystem-block {
+    margin-top: 2.25rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .ecosystem-block__heading {
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.9rem;
+  }
+
+  .ecosystem-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .ecosystem-item {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 1rem;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    min-width: 0;
+  }
+
+  .ecosystem-item__head {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.3rem;
+  }
+
+  .ecosystem-item__name {
+    font-weight: 700;
+    font-size: 0.96875rem;
+    color: var(--ink);
+  }
+
+  .ecosystem-item__desc {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .ecosystem-item__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  @media (min-width: 768px) {
+    .workspaces-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ecosystem-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1080px) {
+    .ecosystem-list {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+</style>

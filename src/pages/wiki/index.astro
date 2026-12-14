@@ -1,0 +1,332 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import OpensInNewTab from "../../components/OpensInNewTab.astro";
+import { getAllWikiGuides } from "../../lib/wiki";
+
+const guides = getAllWikiGuides();
+---
+
+<Layout
+  title="UPLB Academic Rules Wiki"
+  description="Plain-English guides to UPLB GWA computation, Latin honors, University and College Scholar cutoffs, scholastic standing, 4.0 removal exams, and shifting."
+  noAds={true}
+>
+  <Header />
+
+  <main id="main-content" class="wiki-main">
+    <div class="container wiki-index-container">
+      <header class="wiki-index-head">
+        <h1>UPLB academic rules wiki</h1>
+        <p class="wiki-index-lede">
+          Sourced references on grading, honors, standing, removals, and shifting at UP Los Baños.
+          Items still pending direct check against the UPLB Student Handbook PDF are tagged clearly.
+        </p>
+      </header>
+
+      <section class="quick-ref" aria-labelledby="quick-ref-heading">
+        <h2 id="quick-ref-heading" class="quick-ref__title">Cutoffs at a glance</h2>
+        <div class="table-scroll">
+          <table class="quick-ref__table">
+            <thead>
+              <tr>
+                <th scope="col">Standing or honor</th>
+                <th scope="col">Threshold</th>
+                <th scope="col">Scope</th>
+                <th scope="col">Guide</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Summa cum laude</td>
+                <td><code>1.0000 – 1.2000</code></td>
+                <td>Graduation honors GWA</td>
+                <td><a href="/wiki/latin-honors/">Latin honors</a></td>
+              </tr>
+              <tr>
+                <td>Magna cum laude</td>
+                <td><code>1.2001 – 1.4500</code></td>
+                <td>Graduation honors GWA</td>
+                <td><a href="/wiki/latin-honors/">Latin honors</a></td>
+              </tr>
+              <tr>
+                <td>Cum laude</td>
+                <td><code>1.4501 – 1.7500</code></td>
+                <td>Graduation honors GWA</td>
+                <td><a href="/wiki/latin-honors/">Latin honors</a></td>
+              </tr>
+              <tr>
+                <td>University Scholar (US)</td>
+                <td><code>1.4500</code> or better</td>
+                <td>Regular semester (≥ 15 units)</td>
+                <td><a href="/wiki/scholars/">US &amp; CS</a></td>
+              </tr>
+              <tr>
+                <td>College Scholar (CS)</td>
+                <td><code>1.7500</code> or better</td>
+                <td>Regular semester (≥ 15 units)</td>
+                <td><a href="/wiki/scholars/">US &amp; CS</a></td>
+              </tr>
+              <tr>
+                <td>Good Standing</td>
+                <td>Pass ≥ <code>75%</code> of units</td>
+                <td>End of regular semester</td>
+                <td><a href="/wiki/scholastic-standing/">Standing</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="guides-section" aria-labelledby="guides-heading">
+        <h2 id="guides-heading" class="guides-section__title">All guides</h2>
+        <ol class="guide-list">
+          {
+            guides.map((guide) => (
+              <li class="guide-row">
+                <a href={`/wiki/${guide.slug}/`} class="guide-row__link">
+                  <div class="guide-row__copy">
+                    <h3 class="guide-row__title">{guide.title}</h3>
+                    <p class="guide-row__desc">{guide.description}</p>
+                  </div>
+                  <div class="guide-row__meta">
+                    {guide.unverifiedCount > 0 && (
+                      <span class="guide-row__note">
+                        {guide.unverifiedCount} {guide.unverifiedCount === 1 ? "item" : "items"} to verify
+                      </span>
+                    )}
+                    <span class="guide-row__cta">Read guide &rarr;</span>
+                  </div>
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      <aside class="gradesim-cta" aria-label="Try in Elbi GradeSim">
+        <div class="gradesim-cta__copy">
+          <h2>Run the numbers with your own grades</h2>
+          <p>
+            Compute your semestral or cumulative GWA, test Latin honors targets, and check UPLB
+            degree checklists directly in your browser.
+          </p>
+        </div>
+        <a
+          href="https://gradesim.uplb.tools"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary btn-sm"
+        >
+          Try in Elbi GradeSim
+          <OpensInNewTab />
+        </a>
+      </aside>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .wiki-main {
+    padding: 2.25rem 0 4rem;
+    min-height: calc(100vh - var(--header-height));
+  }
+
+  .wiki-index-container {
+    max-width: 54rem;
+  }
+
+  .wiki-index-head {
+    margin-bottom: 2rem;
+  }
+
+  .wiki-index-head h1 {
+    font-size: clamp(1.75rem, 4vw, 2.35rem);
+    font-weight: 800;
+    line-height: 1.12;
+    margin-bottom: 0.5rem;
+  }
+
+  .wiki-index-lede {
+    font-size: 1rem;
+    color: var(--muted);
+    max-width: var(--measure);
+  }
+
+  .quick-ref {
+    margin-bottom: 2.5rem;
+  }
+
+  .quick-ref__title,
+  .guides-section__title {
+    font-size: 1.125rem;
+    font-weight: 700;
+    margin-bottom: 0.85rem;
+  }
+
+  .table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--bg-elevated);
+  }
+
+  .quick-ref__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    text-align: left;
+    min-width: 30rem;
+  }
+
+  .quick-ref__table th,
+  .quick-ref__table td {
+    padding: 0.65rem 0.9rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .quick-ref__table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .quick-ref__table th {
+    font-weight: 700;
+    color: var(--ink);
+    background: var(--bg-card);
+  }
+
+  .quick-ref__table code {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    padding: 0.1rem 0.35rem;
+    border-radius: 0.25rem;
+    background: var(--code-bg);
+    color: var(--ink);
+  }
+
+  .quick-ref__table a {
+    color: var(--brand);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .quick-ref__table a:hover {
+    text-decoration: underline;
+  }
+
+  .guides-section {
+    margin-bottom: 2.5rem;
+  }
+
+  .guide-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--bg-elevated);
+  }
+
+  .guide-row {
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .guide-row:last-child {
+    border-bottom: 0;
+  }
+
+  .guide-row__link {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 1.1rem 1.25rem;
+  }
+
+  .guide-row__link:hover {
+    background: var(--brand-tint);
+  }
+
+  .guide-row__title {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.25rem;
+  }
+
+  .guide-row__link:hover .guide-row__title {
+    color: var(--brand);
+  }
+
+  .guide-row__desc {
+    font-size: 0.9rem;
+    color: var(--muted);
+    max-width: var(--measure);
+  }
+
+  .guide-row__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+    flex-shrink: 0;
+  }
+
+  .guide-row__note {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.15rem 0.5rem;
+    border-radius: var(--radius-pill);
+    background: var(--warn-bg);
+    border: 1px solid var(--warn-border);
+    color: var(--warn-ink);
+    white-space: nowrap;
+  }
+
+  .guide-row__cta {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--brand);
+    white-space: nowrap;
+  }
+
+  .gradesim-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem 1.35rem;
+    background: var(--bg-elevated);
+    border: 1px solid var(--brand-line);
+    border-radius: var(--radius-lg);
+  }
+
+  .gradesim-cta h2 {
+    font-size: 1.0625rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .gradesim-cta p {
+    font-size: 0.9rem;
+    color: var(--muted);
+    max-width: 34rem;
+  }
+
+  @media (min-width: 720px) {
+    .guide-row__link {
+      flex-direction: row;
+      align-items: center;
+    }
+
+    .gradesim-cta {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+</style>
