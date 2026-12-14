@@ -55,7 +55,6 @@ export const coreTeam: CoreMember[] = [
     headshotFull: "/press/full/simonee-ezekiel-mariquit.jpg",
     bio: "Simonee started Room TBA in January 2026 and is still its largest contributor. He works on the app architecture, the campus data pipeline that imports class schedules each term, and the release process. He also maintains Elbi GradeSim and runs Pizza & Friends.",
     github: "smmariquit",
-    website: "https://stimmie.dev",
     facebook: "https://www.facebook.com/stimmieuwu/",
   },
   {
