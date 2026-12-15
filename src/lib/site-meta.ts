@@ -1,13 +1,13 @@
 export const SITE_ORIGIN = "https://www.uplb.tools";
-export const SITE_NAME = "uplb.tools";
+export const SITE_NAME = "UPLB Tools";
 
-export const DEFAULT_TITLE = "uplb.tools";
+export const DEFAULT_TITLE = "uplb.tools | Free campus tools for UP Los Baños";
 export const DEFAULT_DESCRIPTION =
-  "Room TBA, Elbi GradeSim and other open-source tools for UP Los Baños. UPLB students build them on GitHub, and this isn't an official university site.";
+  "Open-source student apps for UPLB. Use Room TBA for campus rooms and Elbi GradeSim for GWA and graduation planning.";
 
 export const DEFAULT_OG_IMAGE = "/og.jpg";
 export const DEFAULT_OG_IMAGE_ALT =
-  "uplb.tools, with Room TBA and Elbi GradeSim for UP Los Baños";
+  "uplb.tools preview showing Room TBA and Elbi GradeSim for UP Los Baños students";
 export const OG_IMAGE_WIDTH = 1200;
 export const OG_IMAGE_HEIGHT = 630;
 
