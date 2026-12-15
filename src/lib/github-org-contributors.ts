@@ -69,7 +69,7 @@ export function formatGithubContributions(count: number): string {
 function githubHeaders(): HeadersInit {
   const headers: Record<string, string> = {
     Accept: "application/vnd.github+json",
-    "User-Agent": "uplbtools.me",
+    "User-Agent": "uplb.tools",
   };
   const token =
     typeof process !== "undefined" ? process.env.GITHUB_TOKEN : undefined;

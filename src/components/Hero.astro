@@ -22,12 +22,7 @@ import OpensInNewTab from "./OpensInNewTab.astro";
       <h1 id="hero-title" class="hero-title">
         Free, open-source tools for UP Los Baños
       </h1>
-      <p class="hero-lede">Room TBA is the campus map, gawa ng isko't iska.</p>
-      <p class="hero-sub">
-        We also have tools for food, housing, grades and a campus directory, all
-        built and run by UPLB students. There are no accounts and no tracking,
-        and the code is on GitHub.
-      </p>
+      <p class="hero-lede">Find rooms, plan classes and calculate your GWA.</p>
       <div class="hero-actions">
         <a
           href="https://room-tba.uplb.tools"
@@ -36,6 +31,15 @@ import OpensInNewTab from "./OpensInNewTab.astro";
           class="btn btn-primary"
         >
           Open Room TBA
+          <OpensInNewTab />
+        </a>
+        <a
+          href="https://gradesim.uplb.tools"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-secondary"
+        >
+          Open GradeSim
           <OpensInNewTab />
         </a>
         <a href="#tools" class="btn btn-secondary">See all tools</a>

@@ -1,0 +1,144 @@
+---
+import { getAllWikiGuides } from "../lib/wiki";
+
+const guides = getAllWikiGuides();
+---
+
+<section id="wiki" class="section wiki-strip" aria-labelledby="wiki-strip-heading">
+  <div class="container">
+    <div class="wiki-strip__head">
+      <div>
+        <h2 id="wiki-strip-heading" class="section-title">UPLB academic rules wiki</h2>
+        <p class="section-subtitle">
+          Plain-English guides sourced from the Revised UP Code and UPLB Student Handbook. No ads.
+        </p>
+      </div>
+      <a href="/wiki/" class="btn btn-secondary btn-sm">Browse the wiki</a>
+    </div>
+
+    <ul class="wiki-grid">
+      {
+        guides.map((guide) => (
+          <li class="wiki-item">
+            <a href={`/wiki/${guide.slug}/`} class="wiki-link">
+              <span class="wiki-link__top">
+                <span class="wiki-link__title">{guide.shortTitle}</span>
+                <svg
+                  class="wiki-link__arrow"
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </span>
+              <span class="wiki-link__summary">{guide.summary}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .wiki-strip {
+    background: var(--bg-card);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .wiki-strip__head {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .wiki-grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--border);
+    gap: 1px;
+  }
+
+  .wiki-item {
+    background: var(--bg-elevated);
+    min-width: 0;
+  }
+
+  .wiki-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    height: 100%;
+    padding: 1rem;
+  }
+
+  .wiki-link:hover {
+    background: var(--brand-tint);
+  }
+
+  .wiki-link__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .wiki-link__title {
+    font-size: 0.96875rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .wiki-link:hover .wiki-link__title,
+  .wiki-link:hover .wiki-link__arrow {
+    color: var(--brand);
+  }
+
+  .wiki-link__arrow {
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+
+  .wiki-link__summary {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  @media (min-width: 640px) {
+    .wiki-strip__head {
+      flex-direction: row;
+      align-items: flex-end;
+    }
+
+    .wiki-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .wiki-link {
+      padding: 1.5rem;
+    }
+  }
+
+  @media (min-width: 960px) {
+    .wiki-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

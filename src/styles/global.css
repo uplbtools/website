@@ -7,49 +7,102 @@
 }
 
 :root {
+  color-scheme: light dark;
+
   /* UPLB Tools tokens, shared with GradeSim (gradesim-website src/lib/styles/tokens.css) */
   --brand: hsl(359, 76%, 27%);
-  --brand-deep: hsl(359, 76%, 22%);
+  --brand-deep: hsl(359, 76%, 21%);
+  --brand-fill: hsl(359, 76%, 27%);
+  --brand-fill-hover: hsl(359, 76%, 21%);
   --brand-tint: hsl(359 76% 27% / 0.08);
   --brand-tint-strong: hsl(359 76% 27% / 0.14);
-  --brand-line: hsl(359 76% 27% / 0.25);
+  --brand-line: hsl(359 76% 27% / 0.24);
   --brand-green: hsl(145, 63%, 22%);
-  --brand-green-muted: hsl(145, 50%, 94%);
+  --brand-green-muted: hsl(145, 45%, 93%);
+  --brand-green-border: hsl(145, 30%, 78%);
 
   --bg-page: hsl(5, 22%, 96%);
   --bg-card: hsl(5, 20%, 98%);
   --bg-elevated: hsl(0, 0%, 100%);
+  --bg-subtle: hsl(5, 24%, 93%);
+  --bg-header: hsl(5 22% 96% / 0.94);
 
-  --border: hsl(5, 30%, 88%);
-  --border-input: hsl(5, 30%, 80%);
+  --border: hsl(5, 24%, 86%);
+  --border-subtle: hsl(5, 22%, 89%);
+  --border-input: hsl(5, 22%, 76%);
 
-  --ink: hsl(5, 12%, 16%);
-  --body: hsl(0, 0%, 28%);
-  --muted: hsl(0, 0%, 40%);
+  --ink: hsl(5, 14%, 14%);
+  --body: hsl(5, 8%, 25%);
+  --muted: hsl(5, 6%, 41%);
   --on-brand: hsl(0, 0%, 100%);
+
+  --warn-bg: hsl(42, 85%, 94%);
+  --warn-border: hsl(38, 60%, 74%);
+  --warn-ink: hsl(32, 72%, 22%);
+  --warn-tag-bg: hsl(38, 72%, 85%);
+
+  --code-bg: hsl(5, 22%, 92%);
 
   --font-sans: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-display: var(--font-sans);
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
   --radius-sm: 0.5rem;
-  --radius-md: 0.875rem;
-  --radius-lg: 1.125rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
   --radius-pill: 999px;
 
-  /* Shadows are tinted with the brand maroon rather than neutral black. On a
-     warm page a grey shadow reads as dirt; a warm one reads as depth. Two
-     layers each: a tight contact shadow plus a wide soft one. */
   --shadow-sm:
-    0 1px 2px hsl(5 35% 18% / 0.06), 0 2px 6px hsl(5 35% 18% / 0.05);
+    0 1px 2px hsl(5 35% 18% / 0.06), 0 2px 6px hsl(5 35% 18% / 0.04);
   --shadow-md:
     0 2px 4px hsl(5 35% 18% / 0.06), 0 10px 24px hsl(5 35% 18% / 0.08);
-  --shadow-lg:
-    0 4px 10px hsl(5 35% 18% / 0.07), 0 20px 44px hsl(5 35% 18% / 0.11);
 
   --focus-ring: 2px solid var(--brand);
-  --measure: 42rem;
+  --measure: 44rem;
   --transition-fast: 0.15s ease;
-  --header-height: 3.25rem;
+  --header-height: 3.5rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --brand: hsl(356, 78%, 72%);
+    --brand-deep: hsl(356, 82%, 80%);
+    --brand-fill: hsl(359, 68%, 38%);
+    --brand-fill-hover: hsl(359, 68%, 44%);
+    --brand-tint: hsl(356 75% 65% / 0.14);
+    --brand-tint-strong: hsl(356 75% 65% / 0.22);
+    --brand-line: hsl(356 70% 65% / 0.34);
+    --brand-green: hsl(145, 58%, 68%);
+    --brand-green-muted: hsl(145 45% 28% / 0.28);
+    --brand-green-border: hsl(145 45% 45% / 0.42);
+
+    --bg-page: hsl(5, 14%, 10%);
+    --bg-card: hsl(5, 12%, 13%);
+    --bg-elevated: hsl(5, 11%, 16%);
+    --bg-subtle: hsl(5, 12%, 19%);
+    --bg-header: hsl(5 14% 10% / 0.94);
+
+    --border: hsl(5, 10%, 24%);
+    --border-subtle: hsl(5, 10%, 21%);
+    --border-input: hsl(5, 10%, 32%);
+
+    --ink: hsl(5, 18%, 94%);
+    --body: hsl(5, 10%, 82%);
+    --muted: hsl(5, 8%, 66%);
+    --on-brand: hsl(0, 0%, 100%);
+
+    --warn-bg: hsl(38 45% 18% / 0.65);
+    --warn-border: hsl(38 55% 42% / 0.55);
+    --warn-ink: hsl(40, 88%, 82%);
+    --warn-tag-bg: hsl(38 55% 32% / 0.75);
+
+    --code-bg: hsl(5, 12%, 21%);
+
+    --shadow-sm:
+      0 1px 2px hsl(0 0% 0% / 0.28), 0 2px 6px hsl(0 0% 0% / 0.22);
+    --shadow-md:
+      0 4px 12px hsl(0 0% 0% / 0.35), 0 12px 28px hsl(0 0% 0% / 0.28);
+  }
 }
 
 *,
@@ -62,10 +115,11 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-height) + 0.75rem);
+  scroll-padding-top: calc(var(--header-height) + 1rem);
   font-family: var(--font-sans);
   color: var(--body);
   background-color: var(--bg-page);
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -79,6 +133,12 @@ body {
   overflow-x: clip;
   min-height: 100vh;
   font-variant-numeric: tabular-nums;
+  caret-color: var(--brand);
+}
+
+::selection {
+  background: var(--brand-tint-strong);
+  color: var(--ink);
 }
 
 .visually-hidden,
@@ -98,7 +158,7 @@ body {
   position: fixed;
   top: 0.5rem;
   left: 0.5rem;
-  z-index: 200;
+  z-index: 300;
   width: auto;
   height: auto;
   margin: 0;
@@ -127,7 +187,7 @@ body {
 }
 
 .section {
-  padding: 3.75rem 0;
+  padding: 2rem 0;
 }
 
 h1,
@@ -136,18 +196,25 @@ h3,
 h4 {
   color: var(--ink);
   font-weight: 700;
-  letter-spacing: -0.01em;
+  font-style: normal;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+  min-width: 0;
 }
 
 p {
-  line-height: 1.6;
+  line-height: 1.65;
   color: var(--body);
 }
 
 a {
   color: inherit;
   text-decoration: none;
-  transition: var(--transition-fast);
+  text-underline-offset: 0.2em;
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast),
+    border-color var(--transition-fast);
 }
 
 a:focus-visible,
@@ -161,33 +228,30 @@ input:focus-visible {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.4rem;
-  min-height: 2.75rem;
-  padding: 0.5rem 1.1rem;
-  font-size: 0.9375rem;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  padding: 0.5rem 1rem;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
   font-weight: 600;
+  line-height: 1.1;
   border-radius: var(--radius-pill);
   cursor: pointer;
-  transition: var(--transition-fast);
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
   border: 1px solid transparent;
   white-space: nowrap;
 }
 
 .btn-primary {
-  background: var(--brand);
+  background: var(--brand-fill);
   color: var(--on-brand);
-  box-shadow: var(--shadow-sm);
 }
 
 .btn-primary:hover {
-  background: var(--brand-deep);
-  box-shadow: var(--shadow-md);
-  transform: translateY(-1px);
-}
-
-.btn-primary:active {
-  transform: translateY(0);
-  box-shadow: var(--shadow-sm);
+  background: var(--brand-fill-hover);
 }
 
 .btn-secondary {
@@ -200,40 +264,42 @@ input:focus-visible {
   background: var(--brand-tint-strong);
 }
 
-.btn-sm {
-  min-height: 2.5rem;
-  padding: 0.4rem 0.9rem;
-  font-size: 0.875rem;
+.btn-ghost {
+  background: var(--bg-elevated);
+  border-color: var(--border);
+  color: var(--ink);
 }
 
-/* Cards sit on white with a soft shadow instead of a near-page-coloured fill.
-   The old 2% lightness gap between card and page did not read as a card at
-   all; the lift does the separating now and the border just crisps the edge. */
+.btn-ghost:hover {
+  border-color: var(--brand-line);
+  color: var(--brand);
+  background: var(--brand-tint);
+}
+
+.btn-sm {
+  min-height: 2.25rem;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.8125rem;
+}
+
 .card {
   background-color: var(--bg-elevated);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
-  transition:
-    box-shadow 0.22s ease,
-    transform 0.22s ease;
-}
-
-.card:hover {
-  box-shadow: var(--shadow-md);
-  transform: translateY(-2px);
 }
 
 .badge {
   display: inline-flex;
   align-items: center;
-  padding: 0.125rem 0.6rem;
+  padding: 0.25rem 0.5rem;
   font-size: 0.75rem;
   font-weight: 600;
+  line-height: 1.2;
   border-radius: var(--radius-pill);
-  background-color: var(--bg-page);
+  background-color: var(--bg-subtle);
   border: 1px solid var(--border);
   color: var(--muted);
+  white-space: nowrap;
 }
 
 .badge-maroon {
@@ -244,25 +310,22 @@ input:focus-visible {
 
 .badge-green {
   background-color: var(--brand-green-muted);
-  border-color: hsl(145, 30%, 78%);
+  border-color: var(--brand-green-border);
   color: var(--brand-green);
 }
 
-/* Small caps label above a section heading. Gives the eye a rung to land on
-   before the heading and separates sections without drawing a rule. */
-
 .section-title {
   font-family: var(--font-display);
-  font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+  font-size: clamp(1.375rem, 2.8vw, 1.875rem);
   font-weight: 800;
-  line-height: 1.1;
+  line-height: 1.15;
   letter-spacing: -0.025em;
   margin-bottom: 0.5rem;
   text-wrap: balance;
 }
 
 .section-subtitle {
-  font-size: 1.0625rem;
+  font-size: 0.96875rem;
   line-height: 1.6;
   color: var(--muted);
   max-width: var(--measure);
@@ -281,13 +344,8 @@ input:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
   .btn,
-  .card {
+  a {
     transition: none;
-  }
-
-  .card:hover,
-  .btn-primary:hover {
-    transform: none;
   }
 }
 
@@ -297,16 +355,16 @@ input:focus-visible {
   }
 
   .section {
-    padding: 5.5rem 0;
+    padding: 3rem 0;
   }
 }
 
 /* Shared by /people and /press, which render the same roster from src/data/press.ts. */
 .team-grid {
   list-style: none;
-  margin: 0 0 1.25rem;
+  margin: 0 0 1.5rem;
   padding: 0;
   display: grid;
-  gap: 0.875rem;
-  grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
 }

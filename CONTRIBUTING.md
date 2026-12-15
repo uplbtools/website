@@ -26,4 +26,4 @@ bun dev       # http://localhost:4321
 
 See [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
-Community: [Discord](https://discord.uplbtools.me) · [UPLB Tools](https://uplbtools.me)
+Community: [Discord](https://discord.gg/SrVDgfcrVt) · [UPLB Tools](https://www.uplb.tools)

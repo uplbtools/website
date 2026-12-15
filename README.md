@@ -32,8 +32,8 @@ npm run dev
 
 ## Related
 
-- [Room TBA](https://room-tba.uplbtools.me)
-- [GradeSim](https://gradesim.uplbtools.me) (extension landing)
+- [Room TBA](https://room-tba.uplb.tools)
+- [GradeSim](https://gradesim.uplb.tools)
 - Org agent defaults: [room-tba/AGENTS.md](https://github.com/uplbtools/room-tba/blob/main/AGENTS.md)
 - This repo: [AGENTS.md](AGENTS.md)
 
