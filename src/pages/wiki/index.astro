@@ -18,69 +18,14 @@ const guides = getAllWikiGuides();
   <main id="main-content" class="wiki-main">
     <div class="container wiki-index-container">
       <header class="wiki-index-head">
-        <h1>UPLB academic rules wiki</h1>
+        <h1>UPLB Wiki</h1>
         <p class="wiki-index-lede">
-          Sourced references on grading, honors, standing, removals, and shifting at UP Los Baños.
-          Items still pending direct check against the UPLB Student Handbook PDF are tagged clearly.
+          Sourced academic rules for UP Los Baños students, plus campus guides on Room TBA.
         </p>
       </header>
 
-      <section class="quick-ref" aria-labelledby="quick-ref-heading">
-        <h2 id="quick-ref-heading" class="quick-ref__title">Cutoffs at a glance</h2>
-        <div class="table-scroll">
-          <table class="quick-ref__table">
-            <thead>
-              <tr>
-                <th scope="col">Standing or honor</th>
-                <th scope="col">Threshold</th>
-                <th scope="col">Scope</th>
-                <th scope="col">Guide</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Summa cum laude</td>
-                <td><code>1.0000 – 1.2000</code></td>
-                <td>Graduation honors GWA</td>
-                <td><a href="/wiki/latin-honors/">Latin honors</a></td>
-              </tr>
-              <tr>
-                <td>Magna cum laude</td>
-                <td><code>1.2001 – 1.4500</code></td>
-                <td>Graduation honors GWA</td>
-                <td><a href="/wiki/latin-honors/">Latin honors</a></td>
-              </tr>
-              <tr>
-                <td>Cum laude</td>
-                <td><code>1.4501 – 1.7500</code></td>
-                <td>Graduation honors GWA</td>
-                <td><a href="/wiki/latin-honors/">Latin honors</a></td>
-              </tr>
-              <tr>
-                <td>University Scholar (US)</td>
-                <td><code>1.4500</code> or better</td>
-                <td>Regular semester (≥ 15 units)</td>
-                <td><a href="/wiki/scholars/">US &amp; CS</a></td>
-              </tr>
-              <tr>
-                <td>College Scholar (CS)</td>
-                <td><code>1.7500</code> or better</td>
-                <td>Regular semester (≥ 15 units)</td>
-                <td><a href="/wiki/scholars/">US &amp; CS</a></td>
-              </tr>
-              <tr>
-                <td>Good Standing</td>
-                <td>Pass ≥ <code>75%</code> of units</td>
-                <td>End of regular semester</td>
-                <td><a href="/wiki/scholastic-standing/">Standing</a></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
       <section class="guides-section" aria-labelledby="guides-heading">
-        <h2 id="guides-heading" class="guides-section__title">All guides</h2>
+        <h2 id="guides-heading" class="guides-section__title">Academic rules</h2>
         <ol class="guide-list">
           {
             guides.map((guide) => (
@@ -99,6 +44,24 @@ const guides = getAllWikiGuides();
           }
         </ol>
       </section>
+
+      <aside class="gradesim-cta" aria-label="Room TBA Campus Wiki">
+        <div class="gradesim-cta__copy">
+          <h2>Campus guides on Room TBA</h2>
+          <p>
+            Looking for buildings, rooms, dorms, or jeepney routes? Those live in the Room TBA Campus Wiki.
+          </p>
+        </div>
+        <a
+          href="https://room-tba.uplb.tools/wiki"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-secondary"
+        >
+          Open Room TBA Wiki
+          <OpensInNewTab />
+        </a>
+      </aside>
 
       <aside class="gradesim-cta" aria-label="Try in Elbi GradeSim">
         <div class="gradesim-cta__copy">
