@@ -8,7 +8,7 @@ const workspaces = [
     name: "Room TBA",
     domain: "room-tba.uplb.tools",
     summary:
-      "Interactive UPLB campus map with room search, building nicknames, class schedules, jeepney routes, and final exams. Works offline when campus signal drops.",
+      "UPLB campus map with room search and class timetable. Works offline when campus signal drops.",
     primaryHref: "https://room-tba.uplb.tools",
     primaryLabel: "Open Campus Map",
     githubHref: "https://github.com/uplbtools/room-tba",
@@ -26,7 +26,7 @@ const workspaces = [
     name: "Elbi GradeSim",
     domain: "gradesim.uplb.tools",
     summary:
-      "UP-system semestral and cumulative GWA calculator, Latin honors target checker, and UPLB degree checklist planner. Optional browser extension imports AMIS grades locally.",
+      "Compute semestral and overall UP GWA or plan your UPLB degree. Optional browser extension imports AMIS grades locally.",
     primaryHref: "https://gradesim.uplb.tools",
     primaryLabel: "Calculate Semestral GWA",
     githubHref: "https://github.com/uplbtools/gradesim",
@@ -48,10 +48,7 @@ const otherTools = tools.filter(
 <section id="tools" class="section workspaces-section" aria-labelledby="workspaces-heading">
   <div class="container">
     <div class="section-head">
-      <h2 id="workspaces-heading" class="section-title">Core workspaces</h2>
-      <p class="section-subtitle">
-        Two student-built web apps covering campus navigation, timetables, GWA math, and degree planning.
-      </p>
+      <h2 id="workspaces-heading" class="section-title">Tools</h2>
     </div>
 
     <div class="workspaces-grid">
@@ -61,7 +58,6 @@ const otherTools = tools.filter(
             <div class="workspace-panel__body">
               <div class="workspace-panel__top">
                 <h3 class="workspace-panel__title">{ws.name}</h3>
-                <span class="workspace-panel__domain">{ws.domain}</span>
               </div>
 
               <p class="workspace-panel__desc">{ws.summary}</p>
