@@ -131,7 +131,7 @@ const guides = getAllWikiGuides();
 
 <style>
   .wiki-main {
-    padding: 2.25rem 0 4rem;
+    padding: 2rem 0 3rem;
     min-height: calc(100vh - var(--header-height));
   }
 
@@ -157,14 +157,14 @@ const guides = getAllWikiGuides();
   }
 
   .quick-ref {
-    margin-bottom: 2.5rem;
+    margin-bottom: 3rem;
   }
 
   .quick-ref__title,
   .guides-section__title {
     font-size: 1.125rem;
     font-weight: 700;
-    margin-bottom: 0.85rem;
+    margin-bottom: 1rem;
   }
 
   .table-scroll {
@@ -185,7 +185,7 @@ const guides = getAllWikiGuides();
 
   .quick-ref__table th,
   .quick-ref__table td {
-    padding: 0.65rem 0.9rem;
+    padding: 0.75rem 1rem;
     border-bottom: 1px solid var(--border-subtle);
   }
 
@@ -200,12 +200,15 @@ const guides = getAllWikiGuides();
   }
 
   .quick-ref__table code {
+    display: inline-block;
     font-family: var(--font-mono);
     font-size: 0.8125rem;
-    padding: 0.1rem 0.35rem;
+    line-height: 1.2;
+    padding: 0.25rem 0.5rem;
     border-radius: 0.25rem;
     background: var(--code-bg);
     color: var(--ink);
+    white-space: nowrap;
   }
 
   .quick-ref__table a {
@@ -219,7 +222,7 @@ const guides = getAllWikiGuides();
   }
 
   .guides-section {
-    margin-bottom: 2.5rem;
+    margin-bottom: 3rem;
   }
 
   .guide-list {
@@ -245,7 +248,7 @@ const guides = getAllWikiGuides();
     flex-direction: column;
     justify-content: space-between;
     gap: 0.75rem;
-    padding: 1.1rem 1.25rem;
+    padding: 1rem;
   }
 
   .guide-row__link:hover {
@@ -273,14 +276,15 @@ const guides = getAllWikiGuides();
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.65rem;
+    gap: 0.75rem;
     flex-shrink: 0;
   }
 
   .guide-row__note {
     font-size: 0.75rem;
     font-weight: 600;
-    padding: 0.15rem 0.5rem;
+    line-height: 1.2;
+    padding: 0.25rem 0.5rem;
     border-radius: var(--radius-pill);
     background: var(--warn-bg);
     border: 1px solid var(--warn-border);
@@ -301,7 +305,7 @@ const guides = getAllWikiGuides();
     align-items: flex-start;
     justify-content: space-between;
     gap: 1rem;
-    padding: 1.25rem 1.35rem;
+    padding: 1.5rem;
     background: var(--bg-elevated);
     border: 1px solid var(--brand-line);
     border-radius: var(--radius-lg);
@@ -319,9 +323,14 @@ const guides = getAllWikiGuides();
   }
 
   @media (min-width: 720px) {
+    .wiki-main {
+      padding: 3rem 0;
+    }
+
     .guide-row__link {
       flex-direction: row;
       align-items: center;
+      padding: 1.5rem;
     }
 
     .gradesim-cta {

@@ -317,7 +317,7 @@ import { jumpIndex, QUICK_JUMP_CHIPS } from "../data/jump-index";
 
 <style>
   .workbench {
-    padding: 2rem 0 2.25rem;
+    padding: 2rem 0;
     border-bottom: 1px solid var(--border);
     background: var(--bg-card);
   }
@@ -327,7 +327,7 @@ import { jumpIndex, QUICK_JUMP_CHIPS } from "../data/jump-index";
   }
 
   .workbench__head {
-    margin-bottom: 1.15rem;
+    margin-bottom: 1.5rem;
   }
 
   .workbench__title {
@@ -337,7 +337,7 @@ import { jumpIndex, QUICK_JUMP_CHIPS } from "../data/jump-index";
     line-height: 1.1;
     letter-spacing: -0.03em;
     color: var(--ink);
-    margin-bottom: 0.4rem;
+    margin-bottom: 0.5rem;
     text-wrap: balance;
   }
 
@@ -358,7 +358,7 @@ import { jumpIndex, QUICK_JUMP_CHIPS } from "../data/jump-index";
     align-items: center;
     gap: 0.5rem;
     min-height: 3.125rem;
-    padding: 0 0.75rem 0 0.9rem;
+    padding: 0 0.75rem 0 1rem;
     background: var(--bg-elevated);
     border: 1px solid var(--border-input);
     border-radius: var(--radius-md);
@@ -412,7 +412,7 @@ import { jumpIndex, QUICK_JUMP_CHIPS } from "../data/jump-index";
     font-family: var(--font-sans);
     font-size: 0.75rem;
     font-weight: 600;
-    padding: 0.25rem 0.55rem;
+    padding: 0.25rem 0.5rem;
     border-radius: var(--radius-sm);
     cursor: pointer;
     white-space: nowrap;
@@ -430,7 +430,7 @@ import { jumpIndex, QUICK_JUMP_CHIPS } from "../data/jump-index";
     justify-content: center;
     min-width: 1.5rem;
     height: 1.5rem;
-    padding: 0 0.35rem;
+    padding: 0 0.25rem;
     font-family: var(--font-mono);
     font-size: 0.75rem;
     font-weight: 600;
@@ -445,7 +445,7 @@ import { jumpIndex, QUICK_JUMP_CHIPS } from "../data/jump-index";
     position: absolute;
     left: 0;
     right: 0;
-    top: calc(100% + 0.4rem);
+    top: calc(100% + 0.5rem);
     z-index: 120;
     background: var(--bg-elevated);
     border: 1px solid var(--border);
@@ -461,7 +461,7 @@ import { jumpIndex, QUICK_JUMP_CHIPS } from "../data/jump-index";
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
-    padding: 0.65rem 0.9rem;
+    padding: 0.75rem 1rem;
     border-bottom: 1px solid var(--border-subtle);
     text-decoration: none;
     color: var(--ink);
@@ -479,6 +479,7 @@ import { jumpIndex, QUICK_JUMP_CHIPS } from "../data/jump-index";
   .jump-results :global(.jump-row__main) {
     display: flex;
     flex-direction: column;
+    gap: 0.25rem;
     min-width: 0;
   }
 
@@ -502,14 +503,15 @@ import { jumpIndex, QUICK_JUMP_CHIPS } from "../data/jump-index";
   .jump-results :global(.jump-row__meta) {
     display: flex;
     align-items: center;
-    gap: 0.4rem;
+    gap: 0.5rem;
     flex-shrink: 0;
   }
 
   .jump-results :global(.jump-row__cat) {
     font-size: 0.7rem;
     font-weight: 700;
-    padding: 0.12rem 0.45rem;
+    line-height: 1;
+    padding: 0.25rem 0.5rem;
     border-radius: var(--radius-pill);
     background: var(--bg-subtle);
     border: 1px solid var(--border);
@@ -528,22 +530,22 @@ import { jumpIndex, QUICK_JUMP_CHIPS } from "../data/jump-index";
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.4rem;
-    margin-top: 0.8rem;
+    gap: 0.5rem;
+    margin-top: 1rem;
   }
 
   .jump-chips__label {
     font-size: 0.8125rem;
     font-weight: 600;
     color: var(--muted);
-    margin-right: 0.15rem;
+    margin-right: 0.25rem;
   }
 
   .jump-chip {
     display: inline-flex;
     align-items: center;
-    min-height: 1.875rem;
-    padding: 0 0.65rem;
+    min-height: 2rem;
+    padding: 0 0.75rem;
     font-family: var(--font-sans);
     font-size: 0.8125rem;
     font-weight: 600;
@@ -567,7 +569,7 @@ import { jumpIndex, QUICK_JUMP_CHIPS } from "../data/jump-index";
 
   @media (min-width: 768px) {
     .workbench {
-      padding: 2.5rem 0 2.75rem;
+      padding: 3rem 0;
     }
 
     .jump-field__kbd {
