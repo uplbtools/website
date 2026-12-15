@@ -1,0 +1,13 @@
+/* UP Maroon accent palette for UPLB Tools Wiki (Starlight) */
+
+:root {
+	--sl-color-accent-low: #3a1213;
+	--sl-color-accent: #f28b82;
+	--sl-color-accent-high: #fad2cf;
+}
+
+:root[data-theme='light'] {
+	--sl-color-accent-low: #f9e6e6;
+	--sl-color-accent: #7b1113;
+	--sl-color-accent-high: #520b0d;
+}

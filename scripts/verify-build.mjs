@@ -23,6 +23,16 @@ const forbiddenRefs = [
 	'stimmie.dev',
 ];
 
+const expectedHubPages = [
+	'index.html',
+	'about/index.html',
+	'people/index.html',
+	'press/index.html',
+	'privacy/index.html',
+	'terms/index.html',
+	'transparency/index.html',
+];
+
 const expectedWikiPages = [
 	'wiki/index.html',
 	'wiki/gwa/index.html',
@@ -31,6 +41,14 @@ const expectedWikiPages = [
 	'wiki/scholastic-standing/index.html',
 	'wiki/retakes-and-removals/index.html',
 	'wiki/shifting/index.html',
+	'wiki/using-room-tba/index.html',
+	'wiki/section-times/index.html',
+	'wiki/glossary/index.html',
+	'wiki/jeepney-guide/index.html',
+	'wiki/campus-curfew/index.html',
+	'wiki/emergency-hotlines/index.html',
+	'wiki/upcat-at-uplb/index.html',
+	'wiki/fork-for-your-campus/index.html',
 ];
 
 const errors = [];
@@ -65,16 +83,34 @@ for (const file of allHtmlFiles) {
 	}
 }
 
+for (const hubRel of expectedHubPages) {
+	const full = path.join(distDir, hubRel);
+	if (!fs.existsSync(full)) {
+		errors.push(`Missing hub page: dist/${hubRel}`);
+	}
+}
+
 for (const wikiRel of expectedWikiPages) {
 	const full = path.join(distDir, wikiRel);
 	if (!fs.existsSync(full)) {
 		errors.push(`Missing wiki page: dist/${wikiRel}`);
 		continue;
 	}
-	const content = fs.readFileSync(full, 'utf8').toLowerCase();
+	const raw = fs.readFileSync(full, 'utf8');
+	const content = raw.toLowerCase();
 	if (content.includes('adsbygoogle') || content.includes('googlesyndication')) {
 		errors.push(`dist/${wikiRel} must not include ad scripts`);
 	}
+	if (content.includes('[unverified:')) {
+		errors.push(`dist/${wikiRel} contains unstripped [UNVERIFIED:] tag`);
+	}
+	if (raw.includes('·')) {
+		errors.push(`dist/${wikiRel} contains forbidden interpunct (·)`);
+	}
+}
+
+if (!fs.existsSync(path.join(distDir, 'pagefind', 'pagefind-ui.js'))) {
+	errors.push('Missing Pagefind search index in dist/pagefind/');
 }
 
 if (errors.length > 0) {
