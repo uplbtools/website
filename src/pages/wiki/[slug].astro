@@ -45,17 +45,6 @@ const otherGuides = allGuides.filter((g) => g.slug !== guide.slug);
           <p class="wiki-article__desc">{guide.description}</p>
         </header>
 
-        {guide.unverifiedCount > 0 && (
-          <aside class="wiki-verify-banner" role="note">
-            <span class="wiki-unverified-tag">Verification notice</span>
-            <p>
-              This guide cites UP System and UPLB rules, with {guide.unverifiedCount}{" "}
-              {guide.unverifiedCount === 1 ? "detail" : "details"} marked below for confirmation
-              against the current UPLB Student Handbook or your College Secretary (OCS).
-            </p>
-          </aside>
-        )}
-
         <div class="wiki-prose" set:html={guide.html} />
 
         <aside class="wiki-tool-cta" aria-label="Try in Elbi GradeSim">
@@ -355,11 +344,12 @@ const otherGuides = allGuides.filter((g) => g.slug !== guide.slug);
   .wiki-sidebar {
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
+    gap: 1rem;
+    max-width: var(--measure);
   }
 
   .wiki-sidebox {
-    padding: 1rem;
+    padding: 1rem 1.25rem;
     background: var(--bg-elevated);
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
@@ -369,20 +359,20 @@ const otherGuides = allGuides.filter((g) => g.slug !== guide.slug);
     font-size: 0.875rem;
     font-weight: 700;
     color: var(--ink);
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.5rem;
   }
 
   .wiki-toc,
   .wiki-other {
     list-style: none;
     display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
   }
 
   .wiki-toc a,
   .wiki-other a {
-    display: block;
+    display: inline-block;
     padding: 0.25rem 0;
     font-size: 0.875rem;
     color: var(--body);
@@ -428,6 +418,20 @@ const otherGuides = allGuides.filter((g) => g.slug !== guide.slug);
     .wiki-sidebar {
       position: sticky;
       top: calc(var(--header-height) + 1.5rem);
+      max-width: none;
+      gap: 1.25rem;
+    }
+
+    .wiki-toc,
+    .wiki-other {
+      flex-direction: column;
+      flex-wrap: nowrap;
+      gap: 0.25rem;
+    }
+
+    .wiki-toc a,
+    .wiki-other a {
+      display: block;
     }
   }
 </style>

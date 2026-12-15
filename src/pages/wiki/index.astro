@@ -91,11 +91,6 @@ const guides = getAllWikiGuides();
                     <p class="guide-row__desc">{guide.description}</p>
                   </div>
                   <div class="guide-row__meta">
-                    {guide.unverifiedCount > 0 && (
-                      <span class="guide-row__note">
-                        {guide.unverifiedCount} {guide.unverifiedCount === 1 ? "item" : "items"} to verify
-                      </span>
-                    )}
                     <span class="guide-row__cta">Read guide &rarr;</span>
                   </div>
                 </a>

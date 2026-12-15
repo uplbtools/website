@@ -90,8 +90,7 @@ function renderInline(raw: string): string {
     .map((part) => {
       const unverifiedMatch = part.match(/^`?\[UNVERIFIED:\s*([^\]]+)\]`?$/);
       if (unverifiedMatch) {
-        const note = escapeHtml(unverifiedMatch[1].trim());
-        return `<span class="wiki-unverified-inline" role="note"><span class="wiki-unverified-tag">Needs verification</span> ${note}</span>`;
+        return "";
       }
 
       let s = escapeHtml(part);
@@ -168,10 +167,6 @@ function renderMarkdown(body: string): {
     // Standalone [UNVERIFIED: ...] block
     const standaloneUnverified = trimmed.match(/^`?\[UNVERIFIED:\s*([^\]]+)\]`?$/);
     if (standaloneUnverified) {
-      const note = escapeHtml(standaloneUnverified[1].trim());
-      out.push(
-        `<aside class="wiki-callout-unverified" role="note"><span class="wiki-unverified-tag">Needs verification</span><p>${note}</p></aside>`,
-      );
       i++;
       continue;
     }
