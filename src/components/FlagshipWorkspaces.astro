@@ -12,7 +12,11 @@ const workspaces = [
     primaryHref: "https://room-tba.uplb.tools",
     primaryLabel: "Open Campus Map",
     githubHref: "https://github.com/uplbtools/room-tba",
-    screenshot: "/room-tba-screenshot.png",
+    screenshot: "/room-tba-screenshot.webp",
+    screenshotSrcSet:
+      "/room-tba-screenshot-720w.webp 720w, /room-tba-screenshot.webp 1080w",
+    screenshotSizes:
+      "(min-width: 1152px) 540px, (min-width: 768px) calc(50vw - 2.25rem), calc(100vw - 2rem)",
     screenshotAlt: "Room TBA campus map showing UPLB buildings and room search",
     actions: [
       { label: "Class Timetable", href: "https://room-tba.uplb.tools/planner" },
@@ -116,6 +120,8 @@ const otherTools = tools.filter(
             <figure class="workspace-panel__media">
               <img
                 src={ws.screenshot}
+                srcset={ws.screenshotSrcSet}
+                sizes={ws.screenshotSizes}
                 alt={ws.screenshotAlt}
                 width="960"
                 height="540"
