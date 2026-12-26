@@ -115,4 +115,18 @@ export const tools: ToolEntry[] = [
     screenshotAlt:
       "UPLB TRAIL search engine page showing category tags and directory search results",
   },
+  {
+    id: "the-crib",
+    name: "The Crib",
+    description:
+      "Play survival Minecraft with friends on Java or Bedrock at mc.stimmie.dev. Free to join.",
+    href: "https://crib.stimmie.dev",
+    actionLabel: "Play free",
+    status: "active",
+    statusLabel: "Community server",
+    tags: ["Minecraft"],
+    screenshot: "/the-crib-screenshot.webp",
+    screenshotAlt:
+      "The Crib Minecraft survival server spawn monument at sunset",
+  },
 ];

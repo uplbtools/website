@@ -20,7 +20,8 @@ const requiredLinks = [
 
 const forbiddenRefs = [
 	'uplbtools.me',
-	'stimmie.dev',
+	'gradesim.stimmie.dev',
+	'room-tba.stimmie.dev',
 ];
 
 const expectedHubPages = [
