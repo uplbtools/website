@@ -67,7 +67,7 @@ const BUILDINGS: Array<[string, string, string]> = [
 ];
 
 // Real UPLB undergraduate degree programs matching gradesim-website/src/lib/data/programs.json
-const PROGRAMS: Array<[string, string, string]> = [
+const PROGRAMS: Array<[string, string, string, string?]> = [
   ["BSCS", "BS Computer Science", "CAS"],
   ["BSMATH", "BS Mathematics", "CAS"],
   ["BSAPMATH", "BS Applied Mathematics", "CAS"],
@@ -79,7 +79,7 @@ const PROGRAMS: Array<[string, string, string]> = [
   ["BACOMM", "BA Communication Arts", "CAS"],
   ["BASOCIO", "BA Sociology", "CAS"],
   ["BAPHILO", "BA Philosophy", "CAS"],
-  ["AASS", "Associate in Arts (Sports Studies)", "CAS"],
+  ["AASS", "Associate in Arts (Sports Studies)", "CAS", "AA-Sports-Studies"],
   ["BSAGRI", "BS Agriculture", "CAFS"],
   ["BSABIO", "BS Agricultural Biotechnology", "CAFS"],
   ["BSFST", "BS Food Science and Technology", "CAFS"],
@@ -93,15 +93,15 @@ const PROGRAMS: Array<[string, string, string]> = [
   ["BSMATE", "BS Materials Engineering", "CEAT"],
   ["BSECON", "BS Economics", "CEM"],
   ["BSAAE", "BS Agricultural and Applied Economics", "CEM"],
-  ["BSABME", "BS Agribusiness Management and Entrepreneurship", "CEM"],
-  ["AAENTREP", "Associate in Arts in Entrepreneurship", "CEM"],
+  ["BSABME", "BS Agribusiness Management and Entrepreneurship", "CEM", "BS-Agribusiness-Management-Entrepreneurship"],
+  ["AAENTREP", "Associate in Arts in Entrepreneurship", "CEM", "AA-Entrepreneurship"],
   ["BSACCT", "BS Accountancy", "CEM"],
   ["BSFOR", "BS Forestry", "CFNR"],
-  ["AAFOR", "Associate of Science in Forestry", "CFNR"],
+  ["AAFOR", "Associate of Science in Forestry", "CFNR", "Associate-in-Forestry"],
   ["BSHE", "BS Human Ecology", "CHE"],
   ["BSNUTRI", "BS Nutrition", "CHE"],
   ["BSDC", "BS Development Communication", "CDC"],
-  ["ASDC", "Associate of Science in Development Communication", "CDC"],
+  ["ASDC", "Associate of Science in Development Communication", "CDC", "AS-Development-Communication"],
   ["DVM", "Doctor of Veterinary Medicine", "CVM"],
 ];
 
@@ -145,13 +145,13 @@ export const jumpIndex: JumpItem[] = [
     external: true,
     keywords: `${code} ${name} ${extra} room building map`.toLowerCase(),
   })),
-  ...PROGRAMS.map(([code, name, college]) => ({
+  ...PROGRAMS.map(([code, name, college, slug = name.replaceAll(" ", "-")]) => ({
     id: `prog-${code.toLowerCase()}`,
     label: code,
     sublabel: `${name} (${college})`,
     category: "program" as const,
     destination: "Elbi GradeSim" as const,
-    href: `https://gradesim.uplb.tools/curricula?program=${encodeURIComponent(code)}`,
+    href: `https://gradesim.uplb.tools/curricula/${slug}/`,
     external: true,
     keywords: `${code} ${name} ${college} curriculum checklist degree program`.toLowerCase(),
   })),

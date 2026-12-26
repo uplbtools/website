@@ -13,7 +13,8 @@ const html = fs.readFileSync(indexPath, 'utf8');
 
 const requiredLinks = [
 	'room-tba.uplb.tools',
-	'gradesim.uplb.tools',
+	'gradesim.uplb.tools/curricula/BS-Computer-Science/',
+	'gradesim.uplb.tools/curricula/BS-Agribusiness-Management-Entrepreneurship/',
 	'discord.gg/SrVDgfcrVt',
 	'/wiki/',
 ];
