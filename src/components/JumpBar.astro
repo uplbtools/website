@@ -111,17 +111,74 @@ import { jumpIndex, QUICK_JUMP_CHIPS } from "../data/jump-index";
     let activeIndex = -1;
     let currentLinks: HTMLAnchorElement[] = [];
 
+    function compactText(value: string): string {
+      return value.toLowerCase().replace(/[^a-z0-9]+/g, "");
+    }
+
+    function damerauDistance(a: string, b: string, maxDist: number): number {
+      const m = a.length;
+      const n = b.length;
+      if (Math.abs(m - n) > maxDist) return maxDist + 1;
+      const dp: number[][] = Array.from({ length: m + 1 }, () =>
+        new Array<number>(n + 1).fill(0),
+      );
+      for (let i = 0; i <= m; i++) dp[i][0] = i;
+      for (let j = 0; j <= n; j++) dp[0][j] = j;
+      for (let i = 1; i <= m; i++) {
+        let rowMin = maxDist + 1;
+        for (let j = 1; j <= n; j++) {
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          let best = Math.min(
+            dp[i - 1][j] + 1,
+            dp[i][j - 1] + 1,
+            dp[i - 1][j - 1] + cost,
+          );
+          if (
+            i > 1 &&
+            j > 1 &&
+            a[i - 1] === b[j - 2] &&
+            a[i - 2] === b[j - 1]
+          ) {
+            best = Math.min(best, dp[i - 2][j - 2] + 1);
+          }
+          dp[i][j] = best;
+          if (best < rowMin) rowMin = best;
+        }
+        if (rowMin > maxDist) return maxDist + 1;
+      }
+      return dp[m][n];
+    }
+
     function scoreItem(item: JumpItem, q: string): number {
       const label = item.label.toLowerCase();
-      if (label === q) return 100;
-      if (label.startsWith(q)) return 80;
-      if (label.includes(q)) return 60;
-      if (item.sublabel.toLowerCase().includes(q)) return 40;
-      if (item.keywords.includes(q)) return 25;
+      const compactQ = compactText(q);
+      const compactLabel = compactText(item.label);
+      const compactSub = compactText(item.sublabel);
+      const compactKeywords = compactText(item.keywords);
+
+      if (label === q || (compactQ !== "" && compactLabel === compactQ)) return 100;
+      if (label.startsWith(q) || (compactQ !== "" && compactLabel.startsWith(compactQ))) return 80;
+      if (label.includes(q) || (compactQ.length >= 2 && compactLabel.includes(compactQ))) return 60;
+      if (item.sublabel.toLowerCase().includes(q) || (compactQ.length >= 3 && compactSub.includes(compactQ))) return 40;
+      if (item.keywords.includes(q) || (compactQ.length >= 3 && compactKeywords.includes(compactQ))) return 25;
+
       const tokens = q.split(/\s+/).filter(Boolean);
       if (tokens.length > 1 && tokens.every((t) => item.keywords.includes(t))) {
         return 20;
       }
+
+      if (compactQ.length >= 3) {
+        const maxDist = compactQ.length >= 6 ? 2 : 1;
+        const dist = damerauDistance(compactQ, compactLabel, maxDist);
+        if (dist <= maxDist) return 15 - dist;
+
+        const labelWords = label.split(/\s+/).filter((w) => w.length >= 3);
+        for (const word of labelWords) {
+          const wDist = damerauDistance(compactQ, compactText(word), 1);
+          if (wDist <= 1) return 12;
+        }
+      }
+
       return 0;
     }
 
@@ -181,7 +238,9 @@ import { jumpIndex, QUICK_JUMP_CHIPS } from "../data/jump-index";
         el.setAttribute("aria-selected", isCurrent ? "true" : "false");
       });
       if (activeIndex >= 0 && currentLinks[activeIndex]) {
-        input!.setAttribute("aria-activedescendant", currentLinks[activeIndex].id);
+        const activeEl = currentLinks[activeIndex];
+        input!.setAttribute("aria-activedescendant", activeEl.id);
+        activeEl.scrollIntoView({ block: "nearest" });
       } else {
         input!.removeAttribute("aria-activedescendant");
       }
@@ -272,9 +331,10 @@ import { jumpIndex, QUICK_JUMP_CHIPS } from "../data/jump-index";
       } else if (e.key === "ArrowUp") {
         e.preventDefault();
         setActive((activeIndex - 1 + currentLinks.length) % currentLinks.length);
-      } else if (e.key === "Enter" && activeIndex >= 0) {
+      } else if (e.key === "Enter") {
         e.preventDefault();
-        currentLinks[activeIndex].click();
+        const target = currentLinks[activeIndex >= 0 ? activeIndex : 0];
+        target?.click();
       } else if (e.key === "Escape") {
         closeResults();
       }
@@ -287,7 +347,8 @@ import { jumpIndex, QUICK_JUMP_CHIPS } from "../data/jump-index";
     });
 
     chips.forEach((chip) => {
-      chip.addEventListener("click", () => {
+      chip.addEventListener("click", (e) => {
+        e.stopPropagation();
         const value = chip.getAttribute("data-jump-chip") || "";
         input.value = value;
         input.focus();
@@ -296,7 +357,8 @@ import { jumpIndex, QUICK_JUMP_CHIPS } from "../data/jump-index";
     });
 
     document.addEventListener("click", (e) => {
-      if (!root.contains(e.target as Node)) {
+      const target = e.target as Element | null;
+      if (target && !root.contains(target) && !target.closest("[data-jump-chip]")) {
         closeResults();
       }
     });
