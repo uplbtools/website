@@ -330,7 +330,7 @@ import { jumpIndex, QUICK_JUMP_CHIPS } from "../data/jump-index";
         setActive((activeIndex + 1) % currentLinks.length);
       } else if (e.key === "ArrowUp") {
         e.preventDefault();
-        setActive((activeIndex - 1 + currentLinks.length) % currentLinks.length);
+        setActive(activeIndex <= 0 ? currentLinks.length - 1 : activeIndex - 1);
       } else if (e.key === "Enter") {
         e.preventDefault();
         const target = currentLinks[activeIndex >= 0 ? activeIndex : 0];
