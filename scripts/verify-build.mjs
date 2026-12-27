@@ -20,9 +20,12 @@ const requiredLinks = [
 
 const forbiddenRefs = [
 	'uplbtools.me',
-	'gradesim.stimmie.dev',
-	'room-tba.stimmie.dev',
 ];
+
+const allowedStimmieHosts = new Set([
+	'crib.stimmie.dev',
+	'mc.stimmie.dev',
+]);
 
 const expectedHubPages = [
 	'index.html',
@@ -80,6 +83,11 @@ for (const file of allHtmlFiles) {
 	for (const ref of forbiddenRefs) {
 		if (content.includes(ref)) {
 			errors.push(`dist/${rel} contains forbidden reference: ${ref}`);
+		}
+	}
+	for (const match of content.matchAll(/(?:[a-z0-9-]+\.)*stimmie\.dev/g)) {
+		if (!allowedStimmieHosts.has(match[0])) {
+			errors.push(`dist/${rel} contains forbidden reference: ${match[0]}`);
 		}
 	}
 }
