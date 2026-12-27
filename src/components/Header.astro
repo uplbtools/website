@@ -123,13 +123,6 @@ const navItems = [
   </div>
 </header>
 
-<script>
-  const activeMobileTab = document.querySelector(".app-nav--mobile .is-active");
-  if (activeMobileTab instanceof HTMLElement) {
-    activeMobileTab.scrollIntoView({ inline: "nearest", block: "nearest" });
-  }
-</script>
-
 <style>
   .app-header {
     position: sticky;
@@ -190,16 +183,10 @@ const navItems = [
   }
 
   .app-nav--mobile {
-    overflow-x: auto;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
+    flex-wrap: wrap;
     padding: 0.5rem 0;
     gap: 0.25rem;
     border-top: 1px solid var(--border-subtle);
-  }
-
-  .app-nav--mobile::-webkit-scrollbar {
-    display: none;
   }
 
   .app-nav__link {
