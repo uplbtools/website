@@ -129,4 +129,31 @@ export const tools: ToolEntry[] = [
     screenshotAlt:
       "The Crib Minecraft survival server spawn monument at sunset",
   },
+  {
+    id: "freshie-guide",
+    name: "Freshie Guide",
+    description:
+      "A handbook for incoming UPLB students. It covers appeals, enrollment, scholarships, acads, every college, dorms and student life.",
+    href: "https://guide.stimmie.dev/freshie/",
+    actionLabel: "Read the guide",
+    status: "active",
+    statusLabel: "Active",
+    tags: ["Guide"],
+    screenshot: "/freshie-guide-screenshot.webp",
+    screenshotAlt: "Freshie Guide cover page with the Oblation at UPLB",
+  },
+  {
+    id: "stimmie-dev-services",
+    name: "Stimmie's dev services",
+    description:
+      "Simonee started Room TBA. He also builds websites, online stores and maps for businesses and orgs.",
+    href: "https://freelance.stimmie.dev",
+    actionLabel: "See prices",
+    status: "active",
+    statusLabel: "Paid service",
+    tags: ["Web development"],
+    screenshot: "/dev-services-screenshot.webp",
+    screenshotAlt:
+      "Simonee Mariquit's freelance page showing the PharmaDash online store",
+  },
 ];

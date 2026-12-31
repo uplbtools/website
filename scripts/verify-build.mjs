@@ -19,6 +19,13 @@ const requiredLinks = [
 	'/wiki/',
 ];
 
+// Each needs a card and a footer link on the home page.
+const promotedLinks = [
+	'https://crib.stimmie.dev',
+	'https://guide.stimmie.dev/freshie/',
+	'https://freelance.stimmie.dev',
+];
+
 const forbiddenRefs = [
 	'uplbtools.me',
 ];
@@ -26,6 +33,8 @@ const forbiddenRefs = [
 const allowedStimmieHosts = new Set([
 	'crib.stimmie.dev',
 	'mc.stimmie.dev',
+	'guide.stimmie.dev',
+	'freelance.stimmie.dev',
 ]);
 
 const expectedHubPages = [
@@ -61,6 +70,13 @@ const errors = [];
 for (const link of requiredLinks) {
 	if (!html.includes(link)) {
 		errors.push(`dist/index.html is missing required link: ${link}`);
+	}
+}
+
+for (const link of promotedLinks) {
+	const count = html.split(`href="${link}"`).length - 1;
+	if (count < 2) {
+		errors.push(`dist/index.html links to ${link} ${count} times, expected a card and a footer link`);
 	}
 }
 
