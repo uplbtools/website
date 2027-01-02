@@ -8,6 +8,7 @@ export default defineConfig({
 	integrations: [
 		starlight({
 			title: 'UPLB Wiki',
+			favicon: '/favicon-32x32.png',
 			description:
 				'Open-source, ad-free academic rules and campus guides for UP Los Baños students.',
 			titleDelimiter: '—',

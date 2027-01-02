@@ -124,9 +124,22 @@ const navItems = [
 </header>
 
 <script>
-  const activeMobileTab = document.querySelector(".app-nav--mobile .is-active");
-  if (activeMobileTab instanceof HTMLElement) {
-    activeMobileTab.scrollIntoView({ inline: "nearest", block: "nearest" });
+  const mobileNav = document.querySelector(".app-nav--mobile");
+  if (mobileNav instanceof HTMLElement) {
+    const activeMobileTab = mobileNav.querySelector(".is-active");
+    if (activeMobileTab instanceof HTMLElement) {
+      activeMobileTab.scrollIntoView({ inline: "nearest", block: "nearest" });
+    }
+    const syncNavFade = () => {
+      const canScrollLeft = mobileNav.scrollLeft > 2;
+      const canScrollRight =
+        mobileNav.scrollLeft + mobileNav.clientWidth < mobileNav.scrollWidth - 2;
+      mobileNav.classList.toggle("is-fade-start", canScrollLeft);
+      mobileNav.classList.toggle("is-fade-end", canScrollRight);
+    };
+    syncNavFade();
+    mobileNav.addEventListener("scroll", syncNavFade, { passive: true });
+    window.addEventListener("resize", syncNavFade, { passive: true });
   }
 </script>
 
@@ -196,6 +209,27 @@ const navItems = [
     padding: 0.5rem 0;
     gap: 0.25rem;
     border-top: 1px solid var(--border-subtle);
+  }
+
+  .app-nav--mobile.is-fade-start,
+  .app-nav--mobile.is-fade-end {
+    --fade-start: 0px;
+    --fade-end: 0px;
+    mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      #000 var(--fade-start),
+      #000 calc(100% - var(--fade-end)),
+      transparent 100%
+    );
+  }
+
+  .app-nav--mobile.is-fade-start {
+    --fade-start: 1.5rem;
+  }
+
+  .app-nav--mobile.is-fade-end {
+    --fade-end: 1.5rem;
   }
 
   .app-nav--mobile::-webkit-scrollbar {

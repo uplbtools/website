@@ -112,6 +112,14 @@ const WIKI_ITEMS: Array<[string, string, string, string]> = [
   ["scholastic-standing", "Scholastic standing at UPLB", "Good standing, warning, probation, dismissal, PD", "probation warning dismissal permanent disqualification standing"],
   ["retakes-and-removals", "Retakes and 4.0 removal exams", "Clearing 4.00 within 1 year and retaking 5.00", "4.0 4.00 5.0 5.00 removal exam retake fail"],
   ["shifting", "Shifting programs at UPLB", "30-unit minimum, S1/S2/T1/T2 rules, crediting", "shift shifting transfer s1 s2 t1 t2 credit"],
+  ["using-room-tba", "Using Room TBA", "Find rooms, plan schedules, save offline maps", "room tba guide offline map planner directions"],
+  ["section-times", "AMIS section times", "WF vs TTh letter ladders, L/R/C suffixes, NSTP/HK", "amis section codes wf tth schedule lec lab rct"],
+  ["glossary", "UPLB glossary", "TBA, LH, LR, AB, WF, CAS, CEAT and campus terms", "glossary abbreviations acronyms tba lh amis"],
+  ["jeepney-guide", "Jeepneys and buses around UPLB", "Kaliwa, Kanan, Forestry routes, fares, Manila buses", "jeepney jeep bus transit kaliwa kanan forestry fare"],
+  ["campus-curfew", "Campus curfew and dorm permits", "10 PM-5 AM curfew hours and UP dorm return permits", "curfew dorm permit up dorms return late night"],
+  ["emergency-hotlines", "Emergency hotlines around UPLB", "911, UHS, UPLB police, Los Baños rescue & medical", "emergency hotline police fire medical uhs hospital 911"],
+  ["upcat-at-uplb", "Taking the UPCAT at UPLB", "Test permit tips, gates, campus transport, offline map", "upcat exam permit testing center directions"],
+  ["fork-for-your-campus", "Fork Room TBA for your campus", "Replace UPLB data, config, and deploy for another school", "fork campus open source self host deploy"],
 ];
 
 export const jumpIndex: JumpItem[] = [
